@@ -2,6 +2,7 @@
 import numpy as np
 import tensorflow as tf
 import joblib
+from contextlib import redirect_stdout
 
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -101,43 +102,45 @@ early_stopping = tf.keras.callbacks.EarlyStopping(
     patience=4,
     restore_best_weights=True
 )
+with open("rash_model_output.txt", "w", encoding="utf-8") as f:
+    with redirect_stdout(f):
 
-history = model.fit(
-    X_train,
-    y_train,
-    validation_data=(X_val, y_val),
-    epochs=20,
-    batch_size=64,
-    callbacks=[early_stopping],
-    verbose=1
-)
+        history = model.fit(
+            X_train,
+            y_train,
+            validation_data=(X_val, y_val),
+            epochs=20,
+            batch_size=64,
+            callbacks=[early_stopping],
+            verbose=1
+        )
 
-# 6. Evaluate on unseen driving sessions
-print("\nTest set evaluation:")
-model.evaluate(X_test, y_test, verbose=1)
-Threshold = 0.2
-probabilities = model.predict(X_test, verbose=0).ravel()
-predictions = (probabilities >= Threshold).astype(int)
+        # 6. Evaluate on unseen driving sessions
+        print("\nTest set evaluation:")
+        model.evaluate(X_test, y_test, verbose=1)
+        Threshold = 0.2
+        probabilities = model.predict(X_test, verbose=0).ravel()
+        predictions = (probabilities >= Threshold).astype(int)
 
-print("\nClassification report:")
-print("At Threshold",Threshold)
-print(classification_report(
-    y_test,
-    predictions,
-    labels=[0, 1],
-    target_names=["Normal", "Rash"],
-    zero_division=0
-))
+        print("\nClassification report:")
+        print("At Threshold",Threshold)
+        print(classification_report(
+            y_test,
+            predictions,
+            labels=[0, 1],
+            target_names=["Normal", "Rash"],
+            zero_division=0
+        ))
 
 
-print("Confusion matrix:")
-print(confusion_matrix(y_test, predictions, labels=[0, 1]))
+        print("Confusion matrix:")
+        print(confusion_matrix(y_test, predictions, labels=[0, 1]))
 
-if len(np.unique(y_test)) == 2:
-    print("ROC-AUC:", round(roc_auc_score(y_test, probabilities), 4))
+        if len(np.unique(y_test)) == 2:
+            print("ROC-AUC:", round(roc_auc_score(y_test, probabilities), 4))
 
-# 7. Save the trained model
-model.save("models/rash_lstm.keras")
+        # 7. Save the trained model
+        model.save("models/rash_lstm.keras")
 
-print("\nSaved model: rash_lstm.keras")
-print("Saved scaler: rash_scaler.joblib")
+        print("\nSaved model: rash_lstm.keras")
+        print("Saved scaler: rash_scaler.joblib")
