@@ -1,0 +1,19 @@
+# Ignore all JSON files gitignore
+*.json
+*.keras
+
+# Ignore all TXT files
+*.txt
+
+# Ignore the NewModels folder anywhere in the repository
+NewModels/
+ArchivedNotusing/
+Documentation/
+
+lstm_heading_history.csv
+gru_heading_history.csv
+vanet_live_detail.csv
+vanet_live_summary.csv
+
+testerdepreciated.py
+
