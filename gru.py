@@ -20,7 +20,7 @@ from tensorflow.keras.callbacks import EarlyStopping
 # -------------------------------
 # 1. Load the SAME dataset
 # -------------------------------
-data = np.load("synthetic_lstm_windows.npz")
+data = np.load("synthetic_driving_data_augmented.npz")
 
 X = data["X"].astype(np.float32)
 y = data["y"].astype(np.int32)
