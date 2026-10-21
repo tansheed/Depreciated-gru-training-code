@@ -18,7 +18,7 @@ rng = np.random.default_rng(42)
 # Configuration
 dt = 0.5
 window_size = 40             # 20 seconds at 0.5-second sampling
-n_trips = 500                # Increased from 100 to 500
+n_trips = 1000                # Increased from 100 to 500 to 1000
 trip_seconds = 120
 
 OUTPUT_DIR = Path.cwd()
