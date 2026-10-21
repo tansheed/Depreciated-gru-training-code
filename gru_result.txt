@@ -1,0 +1,22 @@
+
+===== GRU TEST RESULTS =====
+At Theshold:  0.2
+Test loss:  0.1204
+Accuracy:   0.9528
+Precision:  0.9510
+Recall:     0.9554
+
+Classification report:
+              precision    recall  f1-score   support
+
+      Normal     0.9693    0.9224    0.9453      1507
+        Rash     0.9267    0.9711    0.9484      1523
+
+    accuracy                         0.9469      3030
+   macro avg     0.9480    0.9467    0.9468      3030
+weighted avg     0.9479    0.9469    0.9468      3030
+
+Confusion matrix:
+[[1390  117]
+ [  44 1479]]
+ROC-AUC: 0.9924

@@ -2,6 +2,7 @@
 import numpy as np
 import joblib
 import tensorflow as tf
+from contextlib import redirect_stdout
 
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
