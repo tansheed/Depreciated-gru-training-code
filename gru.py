@@ -20,7 +20,7 @@ from tensorflow.keras.callbacks import EarlyStopping
 # -------------------------------
 # 1. Load the SAME dataset
 # -------------------------------
-data = np.load("synthetic_driving_data_augmented.npz")
+data = np.load("synthetic_lstm_windows.npz")
 
 X = data["X"].astype(np.float32)
 y = data["y"].astype(np.int32)
@@ -136,9 +136,10 @@ predictions = (probabilities >= Threshold).astype(int)
 with open("gru_result.txt", "w", encoding="utf-8") as f:
     with redirect_stdout(f):    
 
-
+ 
 
         print("\n===== GRU TEST RESULTS =====")
+        print("Dataset Extended 1")
         print("At Theshold: ",Threshold)
         print(f"Test loss:  {loss:.4f}")
         print(f"Accuracy:   {accuracy:.4f}")
