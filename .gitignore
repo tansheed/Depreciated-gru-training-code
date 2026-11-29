@@ -3,7 +3,12 @@
 *.keras
 
 # Ignore all TXT files
-*.txt
+*.txt  
+*.csv
+*.npz
+*.jpg
+
+
 
 # Ignore the NewModels folder anywhere in the repository
 NewModels/

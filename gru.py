@@ -28,7 +28,7 @@ SEED = 42
 np.random.seed(SEED)
 tf.random.set_seed(SEED)
 
-DATA_FILE = "synthetic_lstm_windows.npz"
+DATA_FILE = "Datasets/synthetic_lstm_windows.npz"
 MODEL_FILE = "NewModels/gru_heading.keras"
 SCALER_FILE = "NewModels/gru_heading_scaler.pkl"
 RESULTS_FILE = "NewModels/gru_heading_results.json"
@@ -184,7 +184,7 @@ probabilities = model.predict(
     X_test, batch_size=BATCH_SIZE, verbose=0
 ).ravel()
 
-predictions = (probabilities >= 0.5).astype(np.int64)
+predictions = (probabilities >= 0.2).astype(np.int64)
 
 print("\nGRU TEST RESULTS")
 print("Accuracy :", accuracy_score(y_test, predictions))
@@ -241,3 +241,4 @@ pd.DataFrame(history.history).to_csv(
 print("\nSaved model:", MODEL_FILE)
 print("Saved scaler:", SCALER_FILE)
 print("Saved metrics:", RESULTS_FILE)
+
